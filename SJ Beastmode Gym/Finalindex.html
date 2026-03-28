@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJ Beastmode Gym</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0; /* Changed from 10px 20px for full width topbar */
+            background-color: #f8f8f8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        /* Top Bar */
+        .topbar {
+            background-color: #000;
+            color: #fff;
+            width: 100%; /* Changed from 97% */
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000; /* Ensure topbar stays on top */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .topbar .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #ff4500; /* Orangered for emphasis */
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            /* Removed fixed position and margin-left to allow flexbox to handle alignment */
+        }
+
+        .navbar .listone {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0; /* Remove default margin */
+        }
+
+        .listone li {
+            margin: 0 15px; /* Increased spacing */
+            position: relative; /* For dropdown positioning */
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0; /* Adjusted padding */
+            display: block; /* Make the whole area clickable */
+            transition: color 0.3s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #ff4500;
+        }
+
+        .lisinlist {
+            display: none;
+            position: absolute;
+            background: #000;
+            padding: 10px 0; /* Adjusted padding */
+            list-style: none;
+            text-align: left; /* Align text within dropdown */
+            min-width: 160px; /* Set a minimum width */
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            top: 100%; /* Position below the parent li */
+            left: 0;
+            z-index: 999;
+        }
+
+        .lisinlist li {
+            font-size: 14px; /* Adjusted font size */
+            margin: 0; /* Remove margin for dropdown items */
+        }
+
+        .lisinlist li a {
+            padding: 8px 20px; /* Padding for dropdown links */
+            white-space: nowrap; /* Prevent wrapping */
+        }
+
+        .listone li:hover .lisinlist {
+            display: block;
+            /* Removed fixed width and height as content should dictate */
+        }
+
+        .lisinlist li:hover {
+            background-color: #333; /* Highlight on hover */
+        }
+
+        .contact-number {
+            color: #ff4500;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url("Images/bg-7.jpg") no-repeat center center/cover;
+            height: 100vh; /* Full viewport height */
+            display: flex;
+            justify-content: flex-start; /* Align content to the left */
+            align-items: center;
+            text-align: left;
+            color: #fff;
+            padding: 20px;
+            padding-top: 80px; /* To account for fixed topbar */
+            position: relative; /* For background overlay */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+            z-index: 1;
+        }
+
+        .hero-content {
+            z-index: 2; /* Ensure content is above overlay */
+            padding-left: 80px; /* Added left padding */
+        }
+
+        #gym {
+            border: 1px solid #fff;
+            width: fit-content; /* Adjust width to content */
+            color: #fff;
+            padding: 8px 15px; /* Adjusted padding */
+            margin-bottom: 20px; /* Space below it */
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero .hero-content h1 {
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-size: 60px; /* Increased font size */
+            text-transform: uppercase;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .hero .hero-content h1 span {
+            color: #ff4500;
+        }
+
+        .hero .hero-content input[type="submit"] {
+            background: #ff4500;
+            color: #fff;
+            font-size: 22px; /* Increased font size */
+            padding: 15px 40px; /* Increased padding */
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .hero .hero-content input[type="submit"]:hover {
+            background: #e63900; /* Darker red on hover */
+        }
+
+        /* Features Section */
+        .features {
+            background: #fff; /* Changed background to white */
+            padding: 60px 0; /* Increased padding */
+            display: flex;
+            justify-content: center; /* Center items */
+            gap: 30px; /* Spacing between features */
+            flex-wrap: wrap;
+            margin-top: -100px; /* Pull features section up to overlap hero */
+            position: relative;
+            z-index: 5;
+        }
+
+        .features .feature {
+            background: #fff;
+            padding: 30px; /* Increased padding */
+            width: 30%;
+            min-width: 280px; /* Minimum width for responsiveness */
+            border-radius: 10px; /* More rounded corners */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Stronger shadow */
+            transition: all 0.3s ease-in-out;
+            text-align: center;
+        }
+
+        .features .feature:hover {
+            background: #ff4500;
+            color: #fff;
+            transform: translateY(-10px); /* Lift effect on hover */
+        }
+
+        .features .feature .feature-num {
+            font-size: 48px; /* Larger number */
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ff4500; /* Color the number */
+            transition: color 0.3s ease-in-out;
+        }
+
+        .features .feature:hover .feature-num {
+            color: #fff; /* Change number color on hover */
+        }
+
+        .features .feature h2 {
+            margin-bottom: 15px;
+            font-size: 24px; /* Larger heading */
+            text-transform: uppercase;
+        }
+
+        .features .feature p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #666; /* Slightly darker text */
+            transition: color 0.3s ease-in-out;
+        }
+
+        .features .feature:hover p {
+            color: #eee;
+        }
+
+        .features .feature a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #ff4500;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .features .feature:hover a {
+            color: #fff;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px; /* Increased padding */
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            gap: 60px;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+        }
+
+        .about-container img {
+            width: 45%; /* Adjusted width */
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        .about-text {
+            width: 50%; /* Adjusted width */
+            text-align: left;
+        }
+
+        .about-text h1 {
+            font-size: 42px; /* Increased font size */
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .about-text h1 span {
+            color: #ff4500;
+        }
+
+        .about-text .normal-text {
+            font-size: 17px; /* Adjusted font size */
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .learn-more {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 35px; /* Increased padding */
+            background-color: #ff4500;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .learn-more:hover {
+            background-color: #e63900;
+        }
+
+        /* Discount Section */
+        .discount {
+            background: url('Images/discount-bg.jpg') no-repeat center center/cover; /* Added background image */
+            color: #fff;
+            text-align: center;
+            padding: 100px 20px; /* Increased padding */
+            position: relative;
+        }
+
+        .discount::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Darker overlay */
+            z-index: 1;
+        }
+
+        .discount .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .discount p {
+            font-size: 24px; /* Increased font size */
+            margin-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .discount h1 {
+            font-family: 'Arial', sans-serif;
+            font-weight: 900;
+            font-size: 55px; /* Increased font size */
+            text-transform: uppercase;
+            margin: 20px 0;
+            line-height: 1.2;
+        }
+
+        .discount h1 span {
+            color: #ff4500;
+        }
+
+        .discount .btn {
+            text-decoration: none;
+            background: #ff4500;
+            color: #fff;
+            padding: 15px 40px; /* Increased padding */
+            border-radius: 5px;
+            font-size: 20px; /* Increased font size */
+            font-weight: bold;
+            transition: background 0.3s ease;
+            display: inline-block; /* Make it behave like a block for padding */
+            margin-top: 30px;
+        }
+
+        .discount .btn:hover {
+            background: #e63900;
+        }
+
+        /* Our Services Section */
+        .our-services {
+            background: #f4f4f4;
+            padding: 80px 0; /* Increased padding */
+        }
+
+        .our-services h2 {
+            text-align: center;
+            font-size: 38px; /* Increased font size */
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .our-services p {
+            text-align: center;
+            margin-bottom: 60px; /* Increased margin */
+            font-size: 18px;
+            color: #7a7777;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px; /* Increased gap */
+        }
+
+        .services-list .service-item {
+            width: 30%;
+            min-width: 300px;
+            background: #fff;
+            margin-bottom: 20px;
+            padding: 30px; /* Increased padding */
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .service-item:hover {
+            background-color: #ff4500;
+            transform: translateY(-10px);
+            color: #fff;
+        }
+
+        .services-list .service-item h3 {
+            margin-bottom: 15px;
+            font-size: 22px; /* Increased font size */
+            text-transform: uppercase;
+        }
+
+        .services-list .service-item p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.7;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .service-item:hover p {
+            color: #eee;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            text-align: center;
+            background: #fff;
+            padding: 80px 0;
+        }
+
+        .gallery h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .gallery > p { /* Target the direct child p to avoid styling testimonial p */
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #7a7777;
+        }
+
+        .gallery-images {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px; /* Spacing between images */
+            margin-bottom: 20px; /* Space between rows */
+        }
+
+        .gallery-images img {
+            width: 280px; /* Set a fixed width for consistency */
+            height: 200px; /* Set a fixed height */
+            object-fit: cover; /* Ensure images cover the area */
+            border-radius: 8px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-images img:hover {
+            transform: scale(1.05); /* Slightly enlarge on hover */
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .testimonials h2 {
+            font-size: 38px;
+            margin-bottom: 30px; /* Adjusted margin */
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .testimonials .quote-icon { /* Added a class for the quote icon */
+            font-size: 80px; /* Larger quote icon */
+            color: #ff4500;
+            margin-bottom: 20px;
+            line-height: 1; /* Remove extra space above/below icon */
+        }
+
+        .testimonial {
+            margin-bottom: 40px; /* Spacing between testimonials */
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: #333; /* Slightly lighter background for each testimonial */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .testimonials .testimonial h3 {
+            font-size: 26px; /* Increased font size */
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .testimonials .testimonial p {
+            font-size: 17px;
+            margin-bottom: 20px;
+            color: #ccc; /* Lighter text for readability */
+            line-height: 1.7;
+        }
+
+        .testimonials .testimonial h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #ff4500;
+        }
+
+        .testimonials .testimonial span { /* This was for manager, changed to a specific class below */
+            font-size: 16px;
+            color: #999;
+        }
+
+        /* Our Courses / Image Gallery Section */
+        .image-gallery-section-title { /* Added a class for better targeting */
+            text-align: center;
+            margin: 40px 0 20px 0; /* Adjusted margins */
+        }
+
+        .image-gallery-section-title h2 {
+            font-weight: bold;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .image-gallery-section-title p {
+            font-size: 18px;
+            color: #7a7777;
+            margin-bottom: 30px;
+        }
+
+        .image-gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px; /* Increased gap */
+            padding: 20px;
+            margin-bottom: 40px; /* Space before the button */
+        }
+
+        .card {
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            width: 280px; /* Adjusted width */
+            text-align: center;
+            overflow: hidden; /* Hide overflow for rounded corners on image */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px; /* Increased height */
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-text {
+            padding: 20px;
+        }
+
+        .card-text h3 {
+            margin: 10px 0;
+            font-size: 22px; /* Increased font size */
+            font-weight: bold; /* Bold the mentor name */
+            color: #333;
+        }
+
+        .card-text p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .see-all-courses-btn { /* Changed class name for clarity */
+            display: block; /* Make it a block for margin auto */
+            width: fit-content;
+            margin: 20px auto 50px auto; /* Center the button and add more bottom margin */
+            padding: 15px 40px;
+            background-color: #ff4500;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .see-all-courses-btn:hover {
+            background-color: #e63900;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111; /* Darker footer background */
+            color: #fff;
+            padding: 60px 20px 20px 20px; /* Increased padding */
+            font-size: 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between; /* Space out columns */
+            flex-wrap: wrap;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #333;
+        }
+
+        .footer-content > div {
+            width: 23%; /* Adjusted width for 4 columns */
+            min-width: 250px; /* Minimum width for responsiveness */
+            margin-bottom: 30px; /* Spacing between sections on smaller screens */
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px; /* Increased margin */
+            font-size: 22px; /* Increased font size */
+            color: #ff4500; /* Highlight headings */
+        }
+
+        .footer-content p, .footer-content li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-content ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-content ul li a {
+            text-decoration: none;
+            color: #ccc;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content ul li a:hover {
+            color: #ff4500;
+        }
+
+        .footer-posts li span {
+            display: block; /* Make span a block to go to new line */
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+        .footer-posts li a {
+            font-weight: bold;
+        }
+
+        .footer-bottom {
+            text-align: center; /* Centered copyright */
+            padding-top: 20px;
+            font-size: 15px;
+            color: #999;
+        }
+
+        .footer-bottom span {
+            color: #ff4500;
+            font-weight: bold;
+        }
+
+        /* Sajid Ahmad's name */
+        .owner-name {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .navbar {
+                margin-left: 0;
+            }
+            .navbar .listone {
+                flex-wrap: wrap;
+                justify-content: flex-end; /* Align to right for menu */
+            }
+            .listone li {
+                margin: 0 10px;
+            }
+            .hero-content {
+                padding-left: 40px;
+            }
+            .hero .hero-content h1 {
+                font-size: 50px;
+            }
+            .features .feature {
+                width: 45%;
+            }
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-container img, .about-text {
+                width: 90%;
+            }
+            .about-text h1 {
+                font-size: 36px;
+            }
+            .discount h1 {
+                font-size: 45px;
+            }
+            .services-list .service-item {
+                width: 45%;
+            }
+            .gallery-images img {
+                width: 250px;
+                height: 180px;
+            }
+            .testimonials .testimonial {
+                max-width: 90%;
+            }
+            .image-gallery .card {
+                width: 45%;
+                min-width: 280px;
+            }
+            .footer-content > div {
+                width: 48%; /* Two columns on tablets */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            .topbar .logo {
+                margin-bottom: 10px;
+            }
+            .navbar {
+                width: 100%;
+            }
+            .navbar .listone {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-top: 10px;
+            }
+            .listone li {
+                margin: 5px 0;
+            }
+            .lisinlist {
+                position: static; /* Dropdowns become static on mobile */
+                width: 100%;
+                box-shadow: none;
+                padding-left: 20px; /* Indent dropdown items */
+                background: #000; /* Ensure background is consistent */
+            }
+            .contact-number {
+                margin-top: 10px;
+            }
+            .hero {
+                height: 80vh;
+                padding-top: 150px; /* Adjust for taller topbar */
+            }
+            .hero-content {
+                padding-left: 20px;
+            }
+            .hero .hero-content h1 {
+                font-size: 40px;
+            }
+            .features {
+                margin-top: -50px; /* Less overlap */
+                padding: 40px 0;
+            }
+            .features .feature {
+                width: 90%; /* Full width on small screens */
+                margin-bottom: 20px;
+            }
+            .about-container img, .about-text {
+                width: 100%;
+            }
+            .about-text h1 {
+                font-size: 30px;
+            }
+            .discount h1 {
+                font-size: 35px;
+            }
+            .our-services h2, .gallery h2, .testimonials h2, .image-gallery-section-title h2 {
+                font-size: 32px;
+            }
+            .services-list .service-item {
+                width: 90%;
+            }
+            .gallery-images {
+                flex-direction: column; /* Stack images vertically */
+                align-items: center;
+            }
+            .gallery-images img {
+                width: 90%;
+                height: 220px;
+            }
+            .testimonials .testimonial h3 {
+                font-size: 22px;
+            }
+            .image-gallery .card {
+                width: 90%;
+            }
+            .see-all-courses-btn {
+                margin: 20px auto;
+                width: 90%;
+            }
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content > div {
+                width: 90%;
+                text-align: center; /* Center footer content */
+            }
+            .footer-posts ul, .footer-links ul {
+                padding: 0;
+            }
+            .footer-posts li, .footer-links li {
+                text-align: center; /* Center list items */
+            }
+            .footer-bottom {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero .hero-content h1 {
+                font-size: 32px;
+            }
+            .discount h1 {
+                font-size: 28px;
+            }
+            .features .feature h2 {
+                font-size: 20px;
+            }
+            .about-text h1 {
+                font-size: 26px;
+            }
+            .our-services h2, .gallery h2, .testimonials h2, .image-gallery-section-title h2 {
+                font-size: 28px;
+            }
+            .hero .hero-content input[type="submit"], .discount .btn, .learn-more, .see-all-courses-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="logo">SJ Beastmode Gym</div>
+        <nav class="navbar">
+            <ul class="listone">
+                <li><a href="Finalindex.html">Home</a></li>
+                <li><a href="#">Pages</a>
+                    <ul class="lisinlist">
+                        <li> <a href="about.html">About</a> </li>
+                        <li><a href="Trainer.html">TRAINER</a></li>
+                        <li><a href="courses.html">COURSES</a></li>
+                    </ul>
+                </li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="Membership.html">Membership</a></li>
+                <li><a href="#">Blog</a>
+                    <ul class="lisinlist">
+                        <li> <a href="Blog grid.html">Blog Grid</a> </li>
+                        <li><a href="Trainer.html">TRAINER</a></li>
+                        <li><a href="courses.html">COURSES</a></li>
+                    </ul>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="contact-number"> +92 3079439537</div>
+    </div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div id="gym">GYM FITNESS CLUB</div>
+            <h1>
+                Step up your <br>
+                <span>fitness Challenge</span><br>
+                with us
+            </h1>
+            <a href="Membership.html"><input type="submit" value="Join us"></a>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="feature">
+            <div class="feature-num">01</div>
+            <h2>Modern Equipment</h2>
+            <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+            <a href="about.html">More Details</a>
+        </div>
+        <div class="feature">
+            <div class="feature-num">02</div>
+            <h2>PROFESSIONAL TRAINER</h2>
+            <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+            <a href="about.html">More Details</a>
+        </div>
+        <div class="feature">
+            <div class="feature-num">03</div>
+            <h2>HEALTHY DIET Plan</h2>
+            <p>Vestibulum sit amet blan augue, sit amet vehicula mi. Aliquam vitae varius.</p>
+            <a href="about.html">More Details</a>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-container">
+            <img src="Images/bg-5.jpg" alt="Gym training">
+            <div class="about-text">
+                <h1>WE'RE SKILLED IN <br> A WIDE <span style="color: #ff4500;">RANGE OF FITNESS</span> AND OTHER <br> BODY HEALTHY FACILITIEY.</h1>
+                <p class="normal-text">
+                    Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo
+                    ligula eget dolor. Aenean massa. Cum sociis Theme natoque penatibus et magnis
+                    dis parturient montes, nascetur ridiculus mus. Aliquam lorem ante, dapibus in.
+                </p>
+                <a href="Finalindex.html" class="learn-more">LEARN MORE</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="discount">
+        <div class="container">
+            <p>Discover your potential</p>
+            <h1>Book your early seat <br>to get <span style="color: #ff4500;">25% discount</span></h1>
+            <a href="Membership.html" class="btn">JOIN TODAY</a>
+        </div>
+    </section>
+
+    <section class="our-services">
+        <div class="container">
+            <h2>OUR SERVICES</h2>
+            <p>We offer more than 35 group exercises, aerobic classes each week.</p>
+            <div class="services-list">
+                <div class="service-item">
+                    <h3>WEIGHT LIFTING</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Cycling</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+                <div class="service-item">
+                    <h3>YOGA MEDITATION</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Building body</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Fitness Track</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Fitness</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, molestias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <h2>Our Gallery</h2>
+            <p>Explore our gym's facilities and see our members in action.</p>
+            <div class="gallery-images">
+                <img src="Images/gallery-02.jpg" alt="Gym gallery image 1">
+                <img src="Images/gallery-03.jpg" alt="Gym gallery image 2">
+                <img src="Images/gallery-04.jpg" alt="Gym gallery image 3">
+                <img src="Images/gallery-05.jpg" alt="Gym gallery image 4">
+            </div>
+            <div class="gallery-images">
+                <img src="Images/gallery-05.jpg" alt="Gym gallery image 5">
+                <img src="Images/gallery-06.jpg" alt="Gym gallery image 6">
+                <img src="Images/gallery-07.jpg" alt="Gym gallery image 7">
+                <img src="Images/gallery-08.jpg" alt="Gym gallery image 8">
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>What People Say About Us</h2>
+            <div class="testimonial">
+                <div class="quote-icon">&ldquo;</div>
+                <h3>A great Start to a healthy life</h3>
+                <p>Laboriosam molestias aperiam sit corporis sunt, hic veritatis possimus optio reprehenderit, laudantium excepturi, consequatur. Assumenda hic error veniam exercitationem</p>
+                <h4>John Donas</h4>
+                <span>Manager</span>
+            </div>
+            <div class="testimonial">
+                <div class="quote-icon">&ldquo;</div>
+                <h3>The workout worth attending!</h3>
+                <p>Laboriosam molestias aperiam sit corporis sunt, hic veritatis possimus optio reprehenderit, laudantium excepturi, consequatur. Assumenda hic error veniam exercitationem</p>
+                <h4>Donas Jack</h4>
+                <span>Manager</span>
+            </div>
+            <div class="testimonial">
+                <div class="quote-icon">&ldquo;</div>
+                <h3>Very Professional Club and coaches</h3>
+                <p>Laboriosam molestias aperiam sit corporis sunt, hic veritatis possimus optio reprehenderit, laudantium excepturi, consequatur. Assumenda hic error veniam exercitationem</p>
+                <h4>Mikel Hussy</h4>
+                <span>Manager</span>
+            </div>
+            <div class="testimonial">
+                <div class="quote-icon">&ldquo;</div>
+                <h3>Shape your body and healthy!</h3>
+                <p>Laboriosam molestias aperiam sit corporis sunt, hic veritatis possimus optio reprehenderit, laudantium excepturi, consequatur. Assumenda hic error veniam exercitationem</p>
+                <h4>Hiker Jons</h4>
+                <span>Manager</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="image-gallery-section-title">
+        <h2>Our Courses</h2>
+        <p>We offer diverse courses tailored to your fitness goals.</p>
+    </div>
+    <section class="image-gallery">
+        <div class="card">
+            <img src="Images/course-1.jpg" alt="Build Body Course">
+            <div class="card-text">
+                <h3>Build Body</h3>
+                <p>Mentor: Jimmy Karter</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="Images/course-2.jpg" alt="Build Body Course">
+            <div class="card-text">
+                <h3>Build Body</h3>
+                <p>Mentor: Jimmy Karter</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="Images/course-3.jpg" alt="Build Body Course">
+            <div class="card-text">
+                <h3>Build Body</h3>
+                <p>Mentor: Jimmy Karter</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="Images/course-2.jpg" alt="Build Body Course">
+            <div class="card-text">
+                <h3>Build Body</h3>
+                <p>Mentor: Jimmy Karter</p>
+            </div>
+        </div>
+    </section>
+    <a href="courses.html" class="see-all-courses-btn">SEE ALL COURSES</a>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-about">
+                <h3>SJ Beastmode Gym</h3>
+                <p>Transform your body and mind with our expert trainers and state-of-the-art facilities.</p>
+                <p>We are dedicated to helping you achieve your fitness goals.</p>
+            </div>
+            <div class="footer-posts">
+                <h3>Recent Posts</h3>
+                <ul>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                    <li>
+                        <a href="courses.html">Claritas est etiam processus dynamicus</a>
+                        <span>30 February 2019</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="Membership.html">Membership</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Samundri, Punjab, Pakistan</p>
+                <p>WhatsApp: <a href="https://wa.me/923079439537" target="_blank" style="color: inherit; text-decoration: none;">+92 3079439537</a></p>
+                <p>Email: <a href="mailto:sajidahmadusat@gmail.com" style="color: inherit; text-decoration: none;">sajidahmadusat@gmail.com</a></p>
+                <p>Instagram: <a href="https://www.instagram.com/sajid_ahmad_170?igsh=OTF6MnNmZmpvNXc2&utm_source=ig_contact_invite" target="_blank" style="color: inherit; text-decoration: none;">sajid_ahmad_170</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            SJ Beastmode Gym © 2025, Theme By <span style="color: #ff4500;"> Themefisher.com</span>
+        </div>
+        <div class="owner-name">
+            Designed and Developed by Sajid Ahmad
+        </div>
+    </footer>
+</body>
+</html>
